@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ek Yes Ki Keemat 💘</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff4d6d, #ff99ac);
+  color: white;
+}
+
+.startScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #000000, #3a0ca3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  padding: 20px;
+}
+
+#countdown {
+  font-size: 70px;
+  margin-top: 150px;
+}
+
+h1 {
+  margin-top: 60px;
+  padding: 20px;
+  font-size: 24px;
+}
+
+.btn {
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.3s;
+}
+
+#yes {
+  background: white;
+  color: #ff006e;
+  left: 30%;
+  top: 65%;
+  font-weight: bold;
+}
+
+#no {
+  background: black;
+  color: white;
+  left: 55%;
+  top: 65%;
+}
+
+.petal, .firework {
+  position: absolute;
+  font-size: 22px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); }
+  100% { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="startScreen" onclick="startLove()">
+🎬 Tap to Start Our Filmy Love Story 💖
+</div>
+
+<div id="countdown" style="display:none;"></div>
+
+<h1 id="question" style="display:none;">
+Ritesh… 💘<br><br>
+Kya chahiye tumko? Ek Yes…<br><br>
+(Ek yes ki keemat tum kya jano Ritesh babu 😌✨)<br><br>
+Will You Be My Valentine?
+</h1>
+
+<button id="yes" class="btn" style="display:none;" onclick="yesClicked()">YES ❤️</button>
+<button id="no" class="btn" style="display:none;" onclick="trapNo()">NO 😏</button>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startLove() {
+  document.querySelector(".startScreen").style.display = "none";
+  document.getElementById("music").play();
+  startCountdown();
+}
+
+function startCountdown() {
+  let count = 3;
+  let cd = document.getElementById("countdown");
+  cd.style.display = "block";
+  cd.innerHTML = count;
+
+  let interval = setInterval(() => {
+    count--;
+    if (count > 0) {
+      cd.innerHTML = count;
+    } else {
+      clearInterval(interval);
+      cd.innerHTML = "💘";
+      setTimeout(showQuestion, 800);
+    }
+  }, 1000);
+}
+
+function showQuestion() {
+  document.getElementById("countdown").style.display = "none";
+  document.getElementById("question").style.display = "block";
+  document.getElementById("yes").style.display = "block";
+  document.getElementById("no").style.display = "block";
+  createPetals();
+}
+
+function trapNo() {
+  alert("Are you 100% sure? 🤨");
+  moveButton();
+}
+
+function moveButton() {
+  let button = document.getElementById("no");
+  let x = Math.random() * (window.innerWidth - 120);
+  let y = Math.random() * (window.innerHeight - 120);
+  button.style.left = x + "px";
+  button.style.top = y + "px";
+}
+
+function yesClicked() {
+  document.body.innerHTML = `
+  <h1 style="margin-top:150px;">
+  RITESH SAID YES ❤️🔥<br><br>
+  And just like that…<br>
+  The most filmy love story begins 💍✨<br><br>
+  Officially Yours 💖
+  </h1>
+  `;
+  createFireworks();
+}
+
+function createPetals() {
+  for (let i = 0; i < 30; i++) {
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(petal);
+  }
+}
+
+function createFireworks() {
+  for (let i = 0; i < 60; i++) {
+    let fw = document.createElement("div");
+    fw.className = "firework";
+    fw.innerHTML = "🎆";
+    fw.style.left = Math.random() * 100 + "vw";
+    fw.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(fw);
+  }
+}
+</script>
+
+</body>
+</html>
